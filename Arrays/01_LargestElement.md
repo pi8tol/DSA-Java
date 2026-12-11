@@ -1,3 +1,15 @@
+k# Problem 01: Find the Largest Element
+
+## Problem Statement
+
+Given an array of integers, find the largest element.
+
+## Example
+
+**Input:** `[3, 8, 2, 10, 5]`
+
+**Output:** `10`
+
 ## Approach
 
 Use a single traversal. Initialize the largest variable with the first element and compare it with every remaining element.
