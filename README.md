@@ -1,4 +1,4 @@
-k# ⚡ DSA-Java | Competitive Programming
+⚡ DSA-Java | Competitive Programming
 
 **One problem at a time. One commit at a time. 🚀**
 
