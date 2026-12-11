@@ -2,7 +2,7 @@
 
 **Difficulty:** Easy  
 **Topic:** 2D Arrays  
-**Approach:** Nested Loops
+**Approach:** Nested Loops + Maximum Tracking
 
 ## Problem
 
@@ -12,40 +12,44 @@ Each row represents a customer, and each element represents the money they have 
 
 ## Approach
 
-Use nested loops to calculate the total wealth of every customer.
+Use nested loops to calculate each customer's total wealth.
 
 - The outer loop traverses each customer.
-- The inner loop calculates that customer's total wealth.
-- After calculating the total, compare it with the maximum wealth found so far.
-- Return the maximum wealth.
+- The inner loop calculates the total money in that customer's bank accounts.
+- Use `check` to keep track of the maximum wealth found so far.
+- Whenever the current `sum` becomes greater than `check`, update `check`.
 
 ## Logic
 
-1. Initialize `maxWealth = 0`.
-2. Traverse each row of the 2D array.
-3. Initialize `currentWealth = 0` for each customer.
-4. Add all bank account balances in that row.
-5. Compare `currentWealth` with `maxWealth` using `Math.max()`.
-6. Return `maxWealth`.
+1. Initialize `sum = 0` and `check = sum`.
+2. Traverse each customer using the outer loop.
+3. Reset `sum = 0` for every new customer.
+4. Use the inner loop to add all bank account balances.
+5. Compare `sum` with `check`.
+6. If `sum` is greater, update `check`.
+7. Return `check` after traversing all customers.
 
 ## Java Solution
 
 ```java
 class Solution {
     public int maximumWealth(int[][] accounts) {
-        int maxWealth = 0;
+        int sum = 0;
+        int check = sum;
 
         for (int i = 0; i < accounts.length; i++) {
-            int currentWealth = 0;
+            sum = 0;
 
             for (int j = 0; j < accounts[i].length; j++) {
-                currentWealth += accounts[i][j];
-            }
+                sum += accounts[i][j];
 
-            maxWealth = Math.max(maxWealth, currentWealth);
+                if (check < sum) {
+                    check = sum;
+                }
+            }
         }
 
-        return maxWealth;
+        return check;
     }
 }
 ```
@@ -54,31 +58,36 @@ class Solution {
 
 **Input:**
 ```java
-accounts = [[1,2,3],[3,2,1]]
+accounts = [[1,5],[7,3],[3,5]]
 ```
 
-**Calculation:**
-- Customer 1: `1 + 2 + 3 = 6`
-- Customer 2: `3 + 2 + 1 = 6`
+**Dry Run:**
 
-**Output:** `6`
+| Customer | Calculation | Wealth | check |
+|---|---|---:|---:|
+| 1 | 1 + 5 | 6 | 6 |
+| 2 | 7 + 3 | 10 | 10 |
+| 3 | 3 + 5 | 8 | 10 |
+
+**Output:** `10`
 
 ## Complexity Analysis
 
 **Time Complexity: O(m × n)**
 
-We visit every element of the 2D array exactly once.
+We traverse every element of the 2D array exactly once.
 
 **Space Complexity: O(1)**
 
-We use only two variables and do not create an additional array.
+We use only two integer variables, `sum` and `check`. No additional array is created.
 
 ## Key Learning
 
 - Traversing a 2D array using nested loops.
 - Calculating the sum of each row.
-- Finding the maximum value among multiple sums.
-- Using `Math.max()` to simplify maximum comparisons.
+- Resetting a variable for every new row.
+- Tracking the maximum value using an `if` condition.
+- Finding the maximum without sorting or creating an extra array.
 
 ## LeetCode Submission Screenshot
 
