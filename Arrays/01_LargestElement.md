@@ -1,4 +1,4 @@
-k# Problem 01: Find the Largest Element
+# Problem 01: Find the Largest Element
 
 ## Problem Statement
 
