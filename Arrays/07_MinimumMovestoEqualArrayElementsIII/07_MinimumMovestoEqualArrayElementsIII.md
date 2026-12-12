@@ -129,9 +129,9 @@ Let N be the number of elements and D be the difference between the maximum and 
 
 ## LeetCode Submission Screenshot – Approach 1
 
-```
+
+
 ![Approach 1 Accepted Submission](ss/3736_leetcode(1).png)
-```
 
 
 
@@ -226,9 +226,9 @@ Each array element is processed a constant number of times. No additional array 
 
 ## LeetCode Submission Screenshot – Approach 2
 
-```
+
 ![Approach 1 Accepted Submission](ss/3736_leetcode(2).png)
-```
+
 
 ---
 
