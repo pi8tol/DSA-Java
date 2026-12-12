@@ -61,18 +61,18 @@ Total moves = 2.
 
 ## Logic
 
-In this approach, we find the maximum element in the array.
+First, find the maximum element in the array.
 
-Then we traverse the array and increase each element by `1` until it becomes equal to the maximum.
+Then traverse the array and increase each element by `1` until it becomes equal to the maximum.
 
-For every increment, we increase the `moves` counter.
+For every increment, increase the `moves` counter.
 
 ## Steps
 
 1. Initialize `moves = 0`.
-2. Find the maximum element in the array.
+2. Find the maximum element.
 3. Traverse every element.
-4. Use a `while` loop until the current element becomes equal to the maximum.
+4. Use a `while` loop until the current element equals the maximum.
 5. Increase the element by `1` and increment `moves`.
 6. Return the total moves.
 
@@ -127,14 +127,13 @@ Let N be the number of elements and D be the difference between the maximum and 
 | Time            | O(N × D) upper bound |
 | Auxiliary Space | O(1)                 |
 
-The simulation performs individual increment operations.
-
 ## LeetCode Submission Screenshot – Approach 1
 
 ```
-
-![Approach 1 Accepted](ss/3736_leetcode(1).png)
+![Approach 1 Accepted Submission](ss/3736_leetcode(1).png)
 ```
+
+
 
 ---
 
@@ -144,21 +143,27 @@ The simulation performs individual increment operations.
 
 Instead of increasing every element one by one, we can directly calculate how many moves each element needs.
 
-We already know that every element must reach the maximum value.
-
-**Moves required for each element:**
-
-```text
-maximum - nums[i]
-```
-
-Add the required moves for all elements.
+Every element must reach the maximum value.
 
 ## Formula
 
-[
-\text{Total Moves} = \sum\_{i=0}^{N-1}(\text{maximum} - nums[i])
-]
+For each element:
+
+```text
+Moves needed = Maximum element - Current element
+```
+
+Total moves:
+
+```text
+Total moves = (Maximum - nums[0])
+            + (Maximum - nums[1])
+            + (Maximum - nums[2])
+            + ...
+            + (Maximum - nums[n-1])
+```
+
+In simple terms, subtract every array element from the maximum and add all the results.
 
 ## Steps
 
@@ -204,9 +209,9 @@ Maximum element = `3`.
 
 Total moves:
 
-[
+```text
 1 + 2 + 0 = 3
-]
+```
 
 **Output:** `3`
 
@@ -222,7 +227,7 @@ Each array element is processed a constant number of times. No additional array 
 ## LeetCode Submission Screenshot – Approach 2
 
 ```
-![Approach 2 Accepted](ss/3736_leetcode(2).png)
+![Approach 1 Accepted Submission](ss/3736_leetcode(2).png)
 ```
 
 ---
@@ -244,22 +249,18 @@ Each array element is processed a constant number of times. No additional array 
 - Using `while` loops to simulate repeated operations.
 - Counting operations using a variable.
 - Using subtraction to calculate operations directly.
-- Understanding how mathematical optimization can improve time complexity.
+- Understanding how mathematical optimization improves time complexity.
 - Avoiding unnecessary simulation when a direct formula exists.
 
 # Final Conclusion
 
 Both approaches produce the correct minimum number of moves.
 
-**Approach 1:** Helps understand how the operations work by simulating each increment.
+**Approach 1:** Simulates each increment and helps understand how the operations work.
 
 **Approach 2:** Uses a mathematical formula to calculate the moves directly.
 
 The subtraction approach is more efficient because it reduces the time complexity to O(N), while keeping auxiliary space at O(1).
 
 **Preferred approach:** Approach 2 – Mathematical subtraction.
-
----
-
-# Folder Structure
 
